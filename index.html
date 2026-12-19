@@ -201,14 +201,14 @@
       overflow: auto;
       overflow-x: hidden;
       background: #f6f0e6;
-      padding: 2.35rem .7rem 1.6rem;
+      padding: 1.55rem .7rem 1.6rem;
     }
     .letter-bow {
       position: absolute;
       z-index: 4;
-      top: -2.15rem;
+      top: -1.15rem;
       left: 50%;
-      width: 10.4rem;
+      width: 6.6rem;
       height: auto;
       transform: translateX(-50%);
       pointer-events: none;
@@ -253,15 +253,15 @@
     .letter-reading .letter {
       width: auto;
       max-width: none;
-      min-height: calc(100vh - 4rem);
+      min-height: 0;
       margin: 0;
-      padding: 5.7rem max(1.5rem, calc((100% - 36rem) / 2)) 3.6rem;
+      padding: 4.5rem max(1.5rem, calc((100% - 36rem) / 2)) 4.8rem;
       border: 1.5px solid #1e4636;
       box-shadow: none;
       background-color: #f6f0e6;
       animation: letter-expand .55s ease;
     }
-    .letter-reading .letter .seal { right: 1.15rem; bottom: 1.05rem; }
+    .letter-reading .letter .seal { right: 1.15rem; bottom: .85rem; }
     @keyframes letter-expand {
       from { opacity: .35; transform: scale(.94); }
       to { opacity: 1; transform: none; }
@@ -348,18 +348,20 @@
       font-style: italic;
       line-height: 1.35;
     }
-    .gift-box {
-      width: 14rem;
-      aspect-ratio: 1;
+    .gift-present {
+      display: block;
+      width: min(16.5rem, 78vw);
       margin: 0 auto;
-      background: var(--burgundy);
-      position: relative;
+      padding: 0;
       border: 0;
+      background: transparent;
       cursor: pointer;
     }
-    .gift-box::before, .gift-box::after { content: ""; position: absolute; background: var(--gold); }
-    .gift-box::before { inset: 0 auto; left: 50%; width: 1.7rem; transform: translateX(-50%); }
-    .gift-box::after { inset: auto 0; top: 50%; height: 1.7rem; transform: translateY(-50%); }
+    .gift-present img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
     .gift-reveal {
       max-width: 28rem;
       margin: 0 auto;
@@ -372,10 +374,24 @@
       display: block;
       width: min(100%, 16rem);
       height: auto;
-      margin: 0 auto 1rem;
+      margin: 1.15rem auto .35rem;
       object-fit: contain;
     }
     .gift-photo[hidden] { display: none; }
+    .gift-photo-slot {
+      display: grid;
+      place-items: center;
+      width: min(100%, 14rem);
+      min-height: 9.5rem;
+      margin: 1.15rem auto .35rem;
+      border: 1px dashed rgba(100,30,43,.38);
+      background: rgba(246,240,230,.7);
+      color: rgba(100,30,43,.62);
+      font-family: var(--sans);
+      font-size: .68rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
     .guestbook-form { max-width: 40rem; margin: 3rem auto 0; }
     .write-form {
       margin-top: 1.5rem;
@@ -446,10 +462,10 @@
       .closed-envelope .seal { top: 36%; }
       .closed-envelope .env-copy strong { margin-top: .5rem; }
       .letter { padding: 1.55rem 1.1rem 4.3rem; }
-      .letter-stage { padding: 1.85rem .55rem 1.35rem; }
-      .letter-reading .letter { min-height: calc(100vh - 3.3rem); padding: 5.45rem 1.25rem 3.5rem; }
-      .letter-bow { top: -1.7rem; width: 8.7rem; }
-      .letter-reading .letter .seal { right: 1.05rem; bottom: 1.05rem; }
+      .letter-stage { padding: 1.25rem .55rem 1.35rem; }
+      .letter-reading .letter { min-height: 0; padding: 4.15rem 1.25rem 4.6rem; }
+      .letter-bow { top: -.95rem; width: 5.5rem; }
+      .letter-reading .letter .seal { right: 1.05rem; bottom: .8rem; }
       .letter-outside { margin-top: 1.05rem; }
       .letter .greeting { font-size: 1.18rem; }
       .letter .body p { font-size: .98rem; line-height: 1.58; }
@@ -458,7 +474,7 @@
       .letter .sign { padding-right: 3.8rem; }
       .letter .seal { right: .35rem; bottom: .3rem; }
       .gift-stage { margin-top: 1.8rem; }
-      .gift-box { width: 12rem; }
+      .gift-present { width: min(14.5rem, 74vw); }
       .gift-reveal { padding: 1.5rem 1.15rem; }
       .gift-reveal h3 { font-size: 1.65rem; }
       .return-link { margin-top: 1.45rem; }
@@ -499,6 +515,7 @@
         gift: {
           name: "A leather-bound journal & fountain pen",
           description: "Cream pages, a burgundy ribbon marker, and a pen that writes like a quiet conversation.",
+          present: "present.png",
           image: "",
           why: "Because your thoughts deserve a beautiful place to land before they become letters.",
           final: "May every page hold a little winter light."
@@ -519,6 +536,7 @@
         gift: {
           name: "A vintage-inspired cocktail set",
           description: "Cut-glass tumblers, a slender mixing spoon, and a linen napkin embroidered with a tiny star.",
+          present: "present2.png",
           image: "",
           why: "For the evenings you host without announcing them — just music, citrus, and conversation.",
           final: "Pour the first one slowly. Christmas improves with ceremony."
@@ -539,6 +557,7 @@
         gift: {
           name: "A silk scarf in winter botanicals",
           description: "Ivory silk printed with muted holly, fern, and a discreet gold edge.",
+          present: "present.png",
           image: "",
           why: "It felt like something you might find in an antique department-store window — soft, theatrical, and yours.",
           final: "Wear it when the city feels too loud."
@@ -663,10 +682,11 @@
     function renderGift(id) {
       const person = getRecipient(id);
       if (!person) { renderInvitation(); return; }
-      app.innerHTML = `<section class="page center"><p class="eyebrow">The Presents</p><h1 class="hero-title" style="font-size:clamp(2.2rem,6vw,3.2rem)">A gift for ${person.name}</h1><p class="lede">Chosen quietly, wrapped carefully, revealed only here.</p><div class="gift-stage" id="gift-stage"><button class="gift-box" id="open-gift" aria-label="Open the gift"></button><p class="card-caption">Untie the ribbon</p></div><p class="return-link"><a class="muted" href="#/letter/${person.id}">Return to the letter</a></p></section>`;
+      const present = person.gift.present ? `<img src="${escapeHtml(person.gift.present)}" alt="">` : "";
+      app.innerHTML = `<section class="page center"><p class="eyebrow">The Presents</p><h1 class="hero-title" style="font-size:clamp(2.2rem,6vw,3.2rem)">A gift for ${person.name}</h1><p class="lede">Chosen quietly, wrapped carefully, revealed only here.</p><div class="gift-stage" id="gift-stage"><button class="gift-present" id="open-gift" aria-label="Open the gift">${present}</button><p class="card-caption">Untie the ribbon</p></div><p class="return-link"><a class="muted" href="#/letter/${person.id}">Return to the letter</a></p></section>`;
       document.getElementById("open-gift").addEventListener("click", () => {
-        const photo = person.gift.image ? `<img class="gift-photo" src="${escapeHtml(person.gift.image)}" alt="${escapeHtml(person.gift.name)}" onerror="this.hidden=true">` : "";
-        document.getElementById("gift-stage").innerHTML = `<div class="gift-reveal">${photo}<h3>${person.gift.name}</h3><p>${person.gift.description}</p><p class="muted">${person.gift.why}</p><p class="signature">${person.gift.final}</p></div>`;
+        const photo = person.gift.image ? `<img class="gift-photo" src="${escapeHtml(person.gift.image)}" alt="${escapeHtml(person.gift.name)}" onerror="this.outerHTML='<div class=&quot;gift-photo-slot&quot;>Gift photo</div>'">` : `<div class="gift-photo-slot">Gift photo</div>`;
+        document.getElementById("gift-stage").innerHTML = `<div class="gift-reveal"><h3>${person.gift.name}</h3><p>${person.gift.description}</p><p class="muted">${person.gift.why}</p>${photo}<p class="signature">${person.gift.final}</p></div>`;
       });
     }
 
