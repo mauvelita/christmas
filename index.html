@@ -426,4 +426,289 @@
         gap: .7rem;
         justify-content: center;
       }
-      .brand { width: 100%; text-
+      .brand { width: 100%; text-align: center; justify-items: center; }
+      .brand-title { font-size: 1.05rem; letter-spacing: .14em; }
+      .brand-sub { letter-spacing: .14em; font-size: .64rem; }
+      .site-header nav {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .35rem;
+      }
+      .site-header nav a, .music-toggle {
+        text-align: center;
+        padding: .5rem .3rem;
+        letter-spacing: .1em;
+        font-size: .66rem;
+      }
+      #app { min-height: 0; }
+      .page { width: min(1100px, calc(100% - 1.4rem)); padding: 1.25rem 0 1.6rem; }
+      .hero-title { margin: .55rem 0 .3rem; font-size: clamp(2.15rem, 10.5vw, 3rem); }
+      .hero-sub { font-size: 1.05rem; }
+      .lede { margin-top: .9rem; font-size: 1rem; line-height: 1.55; }
+      .santa-line { margin-top: .85rem; font-size: 1.08rem; }
+      .rule { margin: 1.05rem auto; }
+      .btn { margin-top: 1.2rem; padding: .9rem 1.2rem; }
+      .countdown-label { margin-top: 1.35rem; }
+      .countdown { gap: .45rem; margin-top: .85rem; }
+      .countdown div { padding: .7rem .25rem; }
+      .countdown strong { font-size: 1.4rem; }
+      .grid-3 { gap: 1.1rem; margin-top: 1.25rem; }
+      .envelope { min-height: 214px; padding: 1.1rem 1.1rem 1.2rem; }
+      .envelope-initial { font-size: 1.9rem; }
+      .envelope h2 { margin: 3.35rem 0 .3rem; font-size: 1.7rem; }
+      .envelope .seal { top: 36%; }
+      .card-caption { margin-top: .55rem; }
+      .closed-envelope { min-height: 230px; padding: 7.1rem 1.15rem 1.8rem; }
+      .closed-envelope .seal { top: 36%; }
+      .closed-envelope .env-copy strong { margin-top: .35rem; }
+      .letter { padding: 1.55rem 1.1rem 4.3rem; }
+      .letter-stage { padding: 1.85rem .55rem 1.35rem; }
+      .letter-reading .letter { min-height: calc(100vh - 3.3rem); padding: 5.45rem 1.25rem 3.5rem; }
+      .letter-bow { top: -1.7rem; width: 8.7rem; }
+      .letter-reading .letter .seal { right: 1.05rem; bottom: 1.05rem; }
+      .letter-outside { margin-top: 1.05rem; }
+      .letter .greeting { font-size: 1.18rem; }
+      .letter .body p { font-size: .98rem; line-height: 1.58; }
+      .wish-box p { font-size: 1.1rem; }
+      .memories li { font-size: .94rem; }
+      .letter .sign { padding-right: 3.8rem; }
+      .letter .seal { right: .35rem; bottom: .3rem; }
+      .gift-stage { margin-top: 1.35rem; }
+      .gift-box { width: 11.5rem; }
+      .gift-reveal { padding: 1.25rem 1.05rem; }
+      .gift-reveal h3 { font-size: 1.55rem; }
+      .return-link { margin-top: 1.15rem; }
+      .guestbook-form { margin-top: 1.5rem; }
+      .write-form { margin-top: 1.25rem; padding: 1.1rem; }
+      :root { --seal-size: 58px; --seal-envelope-size: 54px; --seal-open-size: 70px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <audio id="song" src="christmas.mp3" loop autoplay playsinline preload="auto"></audio>
+
+  <header class="site-header">
+    <a href="#/" class="brand">
+      <span class="brand-title">Mireille's Naughty List</span>
+      <span class="brand-sub">Christmas Correspondence · 2026</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#/">Invitation</a>
+      <a href="#/guestbook">Guestbook</a>
+      <button type="button" class="music-toggle" id="music-toggle">Music off</button>
+    </nav>
+  </header>
+
+  <main id="app"></main>
+
+  <script>
+    const recipients = [
+      {
+        id: "camille",
+        name: "Camille",
+        initials: "C",
+        description: "Keeper of late-night bookshops and perfect first sentences.",
+        envelope: "#6E2432",
+        paper: "#F7F1E6",
+        ink: "#3A1A20",
+        greeting: "Ma chère Camille,",
+        letter: "This year I keep returning to the way you notice small things — the colour of a winter sky, the exact weight of a good sentence, the kindness in a shared silence. You make ordinary evenings feel curated by affection.\n\nI wanted this Christmas to feel like an invitation slipped under a door: private, warm, and meant only for you.",
+        wish: "May the coming year bring you rooms filled with soft light, books that stay with you, and people who write back.",
+        memories: ["The café near Saint-Germain where we stayed until closing.", "Your scarf left on the chair, smelling faintly of orange blossom."],
+        gift: {
+          name: "A leather-bound journal & fountain pen",
+          description: "Cream pages, a burgundy ribbon marker, and a pen that writes like a quiet conversation.",
+          image: "",
+          why: "Because your thoughts deserve a beautiful place to land before they become letters.",
+          final: "May every page hold a little winter light."
+        }
+      },
+      {
+        id: "julien",
+        name: "Julien",
+        initials: "J",
+        description: "Collector of film stills, vinyl sleeves, and good bread.",
+        envelope: "#2F4A3D",
+        paper: "#F6F0E4",
+        ink: "#1E2C26",
+        greeting: "Cher Julien,",
+        letter: "I still think of the way you arrange a room before people arrive — a record chosen carefully, a candle lit as if the evening itself were a guest. You have a gift for making friendship feel intentional.\n\nThis letter is my way of saying thank you for every December that felt less cold because you were in it.",
+        wish: "May 2027 give you long dinners, perfect lighting, and stories worth repeating.",
+        memories: ["That December screening where we missed the last Métro on purpose.", "You teaching me how to choose oranges by scent alone."],
+        gift: {
+          name: "A vintage-inspired cocktail set",
+          description: "Cut-glass tumblers, a slender mixing spoon, and a linen napkin embroidered with a tiny star.",
+          image: "",
+          why: "For the evenings you host without announcing them — just music, citrus, and conversation.",
+          final: "Pour the first one slowly. Christmas improves with ceremony."
+        }
+      },
+      {
+        id: "eleonore",
+        name: "Éléonore",
+        initials: "É",
+        description: "Lover of ateliers, pressed flowers, and precise kindness.",
+        envelope: "#C4A09C",
+        paper: "#F8F3EB",
+        ink: "#28231F",
+        greeting: "Dear Éléonore,",
+        letter: "There is a particular elegance in the way you give attention — never rushed, never wasted. You taught me that beauty is often a matter of pacing: how slowly a ribbon is tied, how carefully a sentence is finished.\n\nI made this little Christmas correspondence for you as one more object to keep among the things that feel personal.",
+        wish: "May the new year arrive like a well-cut invitation: clear, lovely, and full of promise.",
+        memories: ["The afternoon we pressed holly leaves between dictionary pages.", "Your note left on my coat pocket after the gallery opening."],
+        gift: {
+          name: "A silk scarf in winter botanicals",
+          description: "Ivory silk printed with muted holly, fern, and a discreet gold edge.",
+          image: "",
+          why: "It felt like something you might find in an antique department-store window — soft, theatrical, and yours.",
+          final: "Wear it when the city feels too loud."
+        }
+      }
+    ];
+
+    const signOff = `<span class="signature">Your Naughty Girl, Mireille.</span>`;
+    const app = document.getElementById("app");
+    const snow = document.getElementById("snow");
+    const song = document.getElementById("song");
+    const musicToggle = document.getElementById("music-toggle");
+    let countdownTimer;
+
+    const escapeHtml = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    const getRecipient = (id) => recipients.find((person) => person.id === id);
+    const seal = () => `<img class="seal" src="stamp2.png" alt="">`;
+    const letterBow = () => `<img class="letter-bow" src="ribbon.png" alt="">`;
+    function setLetterReading(on) {
+      document.body.classList.toggle("letter-reading", on);
+    }
+
+    let musicWanted = true;
+
+    function setMusic(on) {
+      musicToggle.textContent = on ? "Music on" : "Music off";
+      musicToggle.classList.toggle("on", on);
+    }
+
+    async function startMusic() {
+      if (!musicWanted) return;
+      try {
+        await song.play();
+        setMusic(true);
+      } catch {
+        setMusic(false);
+      }
+    }
+
+    function unlockMusic(event) {
+      if (!musicWanted || !song.paused) return;
+      if (event.target && event.target.closest && event.target.closest("#music-toggle")) return;
+      startMusic();
+    }
+
+    musicToggle.addEventListener("click", () => {
+      if (song.paused) {
+        musicWanted = true;
+        startMusic();
+      } else {
+        musicWanted = false;
+        song.pause();
+        setMusic(false);
+      }
+    });
+    song.addEventListener("play", () => setMusic(true));
+    song.addEventListener("pause", () => setMusic(false));
+    document.addEventListener("pointerdown", unlockMusic);
+    document.addEventListener("keydown", unlockMusic);
+
+    function makeSnow() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      for (let i = 0; i < 34; i += 1) {
+        const flake = document.createElement("span");
+        flake.className = "flake";
+        flake.style.left = ((i * 17) % 100) + "%";
+        flake.style.width = flake.style.height = (2 + (i % 4)) + "px";
+        flake.style.opacity = String(0.25 + (i % 5) * 0.1);
+        flake.style.animationDuration = (10 + (i % 8)) + "s";
+        flake.style.animationDelay = ((i % 10) * 0.4) + "s";
+        snow.appendChild(flake);
+      }
+    }
+
+    function countdownHtml() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 11, 25);
+      if (now > target) target = new Date(now.getFullYear() + 1, 11, 25);
+      const diff = Math.max(0, target - now);
+      const parts = [
+        ["Days", Math.floor(diff / 86400000)],
+        ["Hours", Math.floor((diff / 3600000) % 24)],
+        ["Minutes", Math.floor((diff / 60000) % 60)],
+        ["Seconds", Math.floor((diff / 1000) % 60)]
+      ];
+      return parts.map(([label, value]) => `<div><strong>${String(value).padStart(2, "0")}</strong><span>${label}</span></div>`).join("");
+    }
+
+    function renderInvitation() {
+      app.innerHTML = `<section class="page center"><p class="eyebrow">A private Christmas invitation</p><h1 class="hero-title">Mireille's Naughty List</h1><p class="hero-sub">The Christmas Correspondence, 2026</p><div class="rule"></div><p class="lede">Ho, ho, ho! I hear you've been a little naughty this year, my darlings. Daddy's sleigh is loaded, so come on, pile in and collect your Christmas treats!</p><p class="santa-line">Daddy's home, darlings. And he's come bearing gifts.</p><a class="btn" href="#/guestbook">Open your Christmas post</a><p class="eyebrow countdown-label">Until Christmas morning</p><div class="countdown" id="countdown">${countdownHtml()}</div></section>`;
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        const box = document.getElementById("countdown");
+        if (box) box.innerHTML = countdownHtml();
+      }, 1000);
+    }
+
+    function renderGuestbook() {
+      const entries = JSON.parse(localStorage.getItem("naughty.guestbook") || "[]");
+      app.innerHTML = `<section class="page"><div class="center"><p class="eyebrow">The Guestbook</p><h1 class="hero-title" style="font-size:clamp(2.4rem,7vw,3.6rem)">Recipient Directory</h1><p class="lede">Each envelope holds a private Christmas correspondence. Gifts stay sealed until after the letter.</p><div class="rule"></div></div><div class="grid-3">${recipients.map((person) => `<a class="envelope-card" href="#/letter/${person.id}"><article class="envelope" style="background:${person.envelope}">${seal()}<div class="envelope-top"><span class="envelope-initial">${person.initials}</span><span class="envelope-status">ready</span></div><h2>${person.name}</h2><p>${person.description}</p></article></a>`).join("")}</div><form class="write-form guestbook-form" id="guestbook-form"><label for="gb-message">Shared Christmas Guestbook</label><textarea id="gb-message" maxlength="400" required placeholder="Write a Christmas message for everyone…"></textarea><div class="row"><button class="btn" type="submit" style="margin-top:0">Leave a message</button></div><p class="ok" id="gb-ok" hidden>Sealed and saved — thank you for writing.</p></form>${entries.length ? `<ul class="guestbook-list" style="max-width:40rem;margin:1.5rem auto 0">${entries.map((note) => `<li>${escapeHtml(note)}</li>`).join("")}</ul>` : ""}</section>`;
+      document.getElementById("guestbook-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const note = document.getElementById("gb-message").value.trim();
+        if (!note) return;
+        localStorage.setItem("naughty.guestbook", JSON.stringify([note, ...entries]));
+        renderGuestbook();
+      });
+    }
+
+    function renderLetter(id) {
+      const person = getRecipient(id);
+      if (!person) { renderInvitation(); return; }
+      setLetterReading(false);
+      app.innerHTML = `<section class="page"><div class="center"><p class="eyebrow">The Correspondence</p><h1 class="hero-title" style="font-size:clamp(2.2rem,6vw,3.2rem)">For ${person.name}</h1></div><div class="envelope-stage"><button class="closed-envelope" id="open-envelope" style="background:${person.envelope}" aria-label="Open the letter for ${person.name}">${seal()}<span class="env-copy"><strong>Your letter awaits</strong></span></button></div></section>`;
+      document.getElementById("open-envelope").addEventListener("click", () => {
+        setLetterReading(true);
+        window.scrollTo(0, 0);
+        app.innerHTML = `<section class="letter-stage"><article class="letter" style="color:${person.ink}">${letterBow()}${seal()}<p class="greeting">${person.greeting}</p><div class="body">${person.letter.split("\n\n").map((para) => `<p>${para}</p>`).join("")}</div><div class="wish-box"><div class="label">A Christmas wish</div><p>${person.wish}</p></div><div class="memories"><div class="label">Remembered fondly</div><ul>${person.memories.map((item) => `<li>${item}</li>`).join("")}</ul></div><p class="sign">${signOff}</p></article><div class="letter-outside"><a class="surprise-note" href="#/gift/${person.id}"><span class="surprise-kicker">Enclosed with this letter</span><span>One last little surprise for you...</span></a><a class="letter-back" href="#/guestbook">Back to the envelopes</a></div></section>`;
+      });
+    }
+
+    function renderGift(id) {
+      const person = getRecipient(id);
+      if (!person) { renderInvitation(); return; }
+      app.innerHTML = `<section class="page center"><p class="eyebrow">The Presents</p><h1 class="hero-title" style="font-size:clamp(2.2rem,6vw,3.2rem)">A gift for ${person.name}</h1><p class="lede">Chosen quietly, wrapped carefully, revealed only here.</p><div class="gift-stage" id="gift-stage"><button class="gift-box" id="open-gift" aria-label="Open the gift"></button><p class="card-caption">Untie the ribbon</p></div><p class="return-link"><a class="muted" href="#/letter/${person.id}">Return to the letter</a></p></section>`;
+      document.getElementById("open-gift").addEventListener("click", () => {
+        const photo = person.gift.image ? `<img class="gift-photo" src="${escapeHtml(person.gift.image)}" alt="${escapeHtml(person.gift.name)}" onerror="this.hidden=true">` : "";
+        document.getElementById("gift-stage").innerHTML = `<div class="gift-reveal">${photo}<h3>${person.gift.name}</h3><p>${person.gift.description}</p><p class="muted">${person.gift.why}</p><p class="signature">${person.gift.final}</p></div>`;
+      });
+    }
+
+    function route() {
+      clearInterval(countdownTimer);
+      setLetterReading(false);
+      const parts = (location.hash || "#/").replace(/^#/, "").split("/").filter(Boolean);
+      document.querySelectorAll(".site-header nav a").forEach((link) => {
+        const href = link.getAttribute("href");
+        link.classList.toggle("active", href === "#/" ? parts.length === 0 : (location.hash || "").startsWith(href));
+      });
+      if (parts[0] === "guestbook") renderGuestbook();
+      else if (parts[0] === "letter") renderLetter(parts[1]);
+      else if (parts[0] === "gift") renderGift(parts[1]);
+      else renderInvitation();
+    }
+
+    window.addEventListener("hashchange", route);
+    makeSnow();
+    route();
+    startMusic();
+  </script>
+</body>
+</html>
