@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Les Petites Attentions — Christmas Correspondence 2026</title>
-  <meta name="description" content="Les Petites Attentions — The Christmas Correspondence, 2026. A little something, chosen with affection." />
+  <title>Mireille's Naughty List — Christmas Correspondence 2026</title>
+  <meta name="description" content="Mireille's Naughty List — The Christmas Correspondence, 2026. Daddy's home, darlings. And he's come bearing gifts." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
