@@ -6,7 +6,7 @@
   <title>Mireille's Naughty List</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Outfit:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --parchment: #f5f0e6;
@@ -14,10 +14,6 @@
       --burgundy: #641e2b;
       --gold: #b49a65;
       --ink: #28231f;
-      --display: "Cormorant Garamond", Georgia, serif;
-      --sans: "Outfit", system-ui, sans-serif;
-      --script: "Great Vibes", cursive;
-      --seal-size: 86px;
     }
     * { box-sizing: border-box; }
     body {
@@ -25,228 +21,144 @@
       min-height: 100vh;
       background: var(--parchment);
       color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.6;
+      font-family: Outfit, system-ui, sans-serif;
     }
-    a { color: inherit; }
-    button, textarea { font: inherit; }
-    .site-header, .site-footer {
-      padding: 1.2rem 1.4rem;
-      border-color: rgba(180,154,101,.3);
-    }
-    .site-header {
+    button { font: inherit; }
+    header, footer, main { width: min(860px, calc(100% - 2rem)); margin: 0 auto; }
+    header {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 1rem;
       align-items: center;
-      border-bottom: 1px solid rgba(180,154,101,.3);
+      gap: 1rem;
+      padding: 1.1rem 0;
     }
-    .brand { text-decoration: none; }
-    .brand-title, .footer-title, h1, h2 {
-      font-family: var(--display);
-      color: var(--burgundy);
-    }
-    .brand-title {
-      display: block;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      font-size: 1.15rem;
-    }
-    .brand-sub, .eyebrow, .nav a, .music-toggle, .btn, .card-caption {
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      font-size: .72rem;
-    }
-    .brand-sub { color: rgba(40,35,31,.5); }
-    .nav { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
-    .nav a, .music-toggle, .btn {
-      text-decoration: none;
-      border: 0;
+    h1, h2 { font-family: "Cormorant Garamond", Georgia, serif; color: var(--burgundy); margin: 0; }
+    h1 { font-size: 1.7rem; }
+    .music, .back {
+      border: 1px solid rgba(180,154,101,.5);
       background: transparent;
-      color: var(--ink);
-      padding: .55rem .8rem;
+      padding: .45rem .7rem;
       cursor: pointer;
-    }
-    .nav a.active, .btn {
-      background: var(--burgundy);
-      color: var(--parchment);
-    }
-    .music-toggle { border: 1px solid rgba(180,154,101,.5); }
-    .music-toggle.on { color: var(--burgundy); border-color: var(--burgundy); }
-    .music-prompt {
-      width: 100%;
-      border: 0;
-      border-bottom: 1px solid rgba(180,154,101,.3);
-      background: var(--ivory);
-      color: var(--burgundy);
-      padding: .6rem;
-      cursor: pointer;
-      letter-spacing: .14em;
+      letter-spacing: .12em;
       text-transform: uppercase;
       font-size: .7rem;
     }
-    .music-prompt[hidden] { display: none; }
-    .page { width: min(980px, calc(100% - 2rem)); margin: 0 auto; padding: 2.5rem 0 3.5rem; }
-    .center { text-align: center; }
-    .eyebrow { color: var(--gold); margin: 0; }
-    h1 { font-size: clamp(2.4rem, 8vw, 4.6rem); line-height: 1; margin: .6rem 0; }
-    .btn { display: inline-block; margin-top: 1.6rem; }
-    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; max-width: 26rem; margin: 1.4rem auto 0; }
-    .countdown div { background: var(--ivory); padding: .7rem .3rem; }
-    .countdown strong { display: block; font-family: var(--display); font-size: 1.6rem; color: var(--burgundy); }
-    .grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 2rem; }
-    .envelope-card { text-decoration: none; }
-    .envelope, .closed-envelope {
-      position: relative;
-      min-height: 230px;
-      padding: 1.3rem;
-      color: var(--parchment);
-      box-shadow: 0 14px 28px rgba(40,35,31,.14);
-    }
-    .closed-envelope {
+    .music.on { color: var(--burgundy); border-color: var(--burgundy); }
+    .prompt {
       width: 100%;
       border: 0;
+      background: var(--ivory);
+      color: var(--burgundy);
+      padding: .55rem;
       cursor: pointer;
-      min-height: 280px;
+    }
+    .prompt[hidden] { display: none; }
+    .gifts {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      padding: 1.2rem 0 2rem;
+    }
+    .gift {
+      position: relative;
+      min-height: 210px;
+      border: 0;
+      color: #f5f0e6;
+      cursor: pointer;
       text-align: center;
-      padding-top: 7.5rem;
+      padding: 1.1rem;
     }
-    .envelope h2, .closed-envelope strong {
-      font-family: var(--display);
-      color: var(--parchment);
-      font-weight: 500;
-    }
+    .gift h2 { color: #f5f0e6; font-size: 2rem; margin-top: 6.4rem; }
     .seal {
       position: absolute;
-      width: var(--seal-size);
-      height: auto;
-      object-fit: contain;
-      background: transparent;
-    }
-    .envelope .seal, .closed-envelope .seal {
       left: 50%;
       top: 42%;
+      width: 84px;
       transform: translate(-50%, -50%);
+      filter: drop-shadow(0 6px 8px rgba(40,35,31,.28));
     }
-    .letter {
-      position: relative;
-      max-width: 40rem;
-      margin: 0 auto;
-      padding: 2.4rem 1.6rem 6.2rem;
-      background: #f7f1e6;
-      box-shadow: 0 16px 32px rgba(40,35,31,.1);
-    }
-    .letter .seal { left: 1.2rem; bottom: 1.1rem; }
-    .letter p { line-height: 1.8; }
-    .sign {
-      font-family: var(--script);
-      font-size: 1.45rem;
-      line-height: 1.3;
-      color: var(--burgundy);
-      margin-top: 2rem;
-      padding-left: 5.4rem;
-    }
-    .write-form, .note, .gift-reveal {
+    .open {
+      max-width: 28rem;
+      margin: 1.5rem auto 2rem;
+      padding: 1.6rem 1.3rem 1.8rem;
       background: var(--ivory);
-      padding: 1.2rem;
-      margin-top: 1.2rem;
+      text-align: center;
     }
-    textarea {
-      width: 100%;
-      min-height: 7rem;
-      margin-top: .6rem;
-      padding: .8rem;
-      border: 1px solid rgba(180,154,101,.4);
-      background: var(--parchment);
-      font-family: var(--display);
-      font-size: 1.1rem;
+    .open .seal {
+      position: static;
+      transform: none;
+      width: 78px;
+      margin-bottom: .6rem;
     }
-    .site-footer { text-align: center; border-top: 1px solid rgba(180,154,101,.3); }
-    .footer-title { letter-spacing: .16em; text-transform: uppercase; font-size: .95rem; }
-    .signature { font-family: var(--script); font-size: 1.5rem; color: var(--burgundy); }
-    .muted { color: rgba(40,35,31,.55); }
+    .open h2 { font-size: 2.2rem; }
+    .open p { line-height: 1.6; }
+    footer {
+      border-top: 1px solid rgba(180,154,101,.3);
+      text-align: center;
+      padding: 1.4rem 0 2rem;
+    }
+    .sign { font-family: "Great Vibes", cursive; color: var(--burgundy); font-size: 1.45rem; margin: .4rem 0 0; }
     @media (max-width: 640px) {
-      :root { --seal-size: 68px; }
-      .letter { padding: 1.6rem 1rem 5.6rem; }
-      .sign { padding-left: 4.2rem; }
+      .gift { min-height: 190px; }
+      .gift h2 { margin-top: 5.6rem; }
+      .seal { width: 70px; }
     }
   </style>
 </head>
 <body>
   <audio id="song" src="christmas.mp3" loop autoplay preload="auto"></audio>
+  <button class="prompt" id="prompt" type="button" hidden>Tap to start the music</button>
 
-  <header class="site-header">
-    <a class="brand" href="#/">
-      <span class="brand-title">Mireille's Naughty List</span>
-      <span class="brand-sub">Christmas Correspondence · 2026</span>
-    </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="#/">Invitation</a>
-      <a href="#/guestbook">Guestbook</a>
-      <button class="music-toggle" id="music-toggle" type="button">Music off</button>
-    </nav>
+  <header>
+    <h1>Mireille's Naughty List</h1>
+    <button class="music" id="music" type="button">Music off</button>
   </header>
 
-  <button class="music-prompt" id="music-prompt" type="button" hidden>Tap to start the music</button>
   <main id="app"></main>
 
-  <footer class="site-footer">
-    <p class="footer-title">Mireille's Naughty List</p>
+  <footer>
     <p>Daddy's home, darlings. And he's come bearing gifts.</p>
-    <p class="signature">Your Naughty Girl, Mireille.</p>
+    <p class="sign">Your Naughty Girl, Mireille.</p>
   </footer>
 
   <script>
-    const recipients = [
+    const gifts = [
       {
         id: "camille",
         name: "Camille",
-        initials: "C",
-        description: "Keeper of late-night bookshops and perfect first sentences.",
         color: "#6E2432",
-        greeting: "Ma chère Camille,",
-        letter: "This year I keep returning to the way you notice small things — the colour of a winter sky, the exact weight of a good sentence, the kindness in a shared silence.\n\nI wanted this Christmas to feel like an invitation slipped under a door: private, warm, and meant only for you.",
-        wish: "May the coming year bring you rooms filled with soft light, books that stay with you, and people who write back.",
-        gift: "A leather-bound journal and fountain pen, chosen because your thoughts deserve a beautiful place to land."
+        gift: "A leather-bound journal and fountain pen",
+        note: "For the sentences you keep."
       },
       {
         id: "julien",
         name: "Julien",
-        initials: "J",
-        description: "Collector of film stills, vinyl sleeves, and good bread.",
         color: "#2F4A3D",
-        greeting: "Cher Julien,",
-        letter: "You have a gift for making friendship feel intentional. This letter is my way of saying thank you for every December that felt less cold because you were in it.",
-        wish: "May the new year give you long dinners, perfect lighting, and stories worth repeating.",
-        gift: "A vintage-inspired cocktail set, for the evenings you host without announcing them."
+        gift: "A vintage-inspired cocktail set",
+        note: "For the evenings you host without announcing them."
       },
       {
         id: "eleonore",
         name: "Éléonore",
-        initials: "É",
-        description: "Lover of ateliers, pressed flowers, and precise kindness.",
         color: "#C4A09C",
-        greeting: "Dear Éléonore,",
-        letter: "There is a particular elegance in the way you give attention. I made this Christmas correspondence for you as one more object to keep among the things that feel personal.",
-        wish: "May the new year arrive like a well-cut invitation: clear, lovely, and full of promise.",
-        gift: "A silk scarf in winter botanicals, wrapped in tissue and gold thread."
+        gift: "A silk scarf in winter botanicals",
+        note: "Wear it when the city feels too loud."
       }
     ];
 
-    const signOff = "Your Naughty Girl, Mireille.";
+    const stamp = "copy_657D9702-2CFD-4FCD-8717-259A87530515.png";
     const app = document.getElementById("app");
     const song = document.getElementById("song");
-    const toggle = document.getElementById("music-toggle");
-    const prompt = document.getElementById("music-prompt");
+    const music = document.getElementById("music");
+    const prompt = document.getElementById("prompt");
 
     function seal() {
-      return `<img class="seal" src="stamp.png" alt="" onerror="if(this.dataset.fallback!=='1'){this.dataset.fallback='1';this.src='stamp.jpeg'}else{this.remove()}">`;
+      return `<img class="seal" src="${stamp2}" alt="">`;
     }
 
     function setMusic(on) {
-      toggle.textContent = on ? "Music on" : "Music off";
-      toggle.classList.toggle("on", on);
+      music.textContent = on ? "Music on" : "Music off";
+      music.classList.toggle("on", on);
       if (on) prompt.hidden = true;
     }
 
@@ -254,13 +166,13 @@
       try {
         await song.play();
         setMusic(true);
-      } catch (err) {
+      } catch {
         setMusic(false);
         prompt.hidden = false;
       }
     }
 
-    toggle.addEventListener("click", () => {
+    music.addEventListener("click", () => {
       if (song.paused) startMusic();
       else { song.pause(); setMusic(false); }
     });
@@ -268,73 +180,21 @@
     song.addEventListener("play", () => setMusic(true));
     song.addEventListener("pause", () => setMusic(false));
 
-    function recipient(id) {
-      return recipients.find((item) => item.id === id);
-    }
-
-    function countdown() {
-      const now = new Date();
-      let target = new Date(now.getFullYear(), 11, 25);
-      if (now > target) target = new Date(now.getFullYear() + 1, 11, 25);
-      const diff = Math.max(0, target - now);
-      const parts = [
-        ["Days", Math.floor(diff / 86400000)],
-        ["Hours", Math.floor(diff / 3600000) % 24],
-        ["Minutes", Math.floor(diff / 60000) % 60],
-        ["Seconds", Math.floor(diff / 1000) % 60]
-      ];
-      return parts.map(([label, value]) => `<div><strong>${String(value).padStart(2, "0")}</strong>${label}</div>`).join("");
-    }
-
-    function invitation() {
-      app.innerHTML = `<section class="page center"><p class="eyebrow">A private Christmas invitation</p><h1>Mireille's Naughty List</h1><a class="btn" href="#/guestbook">Enter the Christmas Salon</a><div class="countdown" id="countdown">${countdown()}</div></section>`;
-      clearInterval(window.tick);
-      window.tick = setInterval(() => {
-        const box = document.getElementById("countdown");
-        if (box) box.innerHTML = countdown();
-      }, 1000);
-    }
-
-    function guestbook() {
-      const saved = JSON.parse(localStorage.getItem("naughty.guestbook") || "[]");
-      app.innerHTML = `<section class="page"><div class="center"><p class="eyebrow">The Guestbook</p><h1>Recipient Directory</h1></div><div class="grid">${recipients.map((person) => `<a class="envelope-card" href="#/letter/${person.id}"><article class="envelope" style="background:${person.color}">${seal()}<p>${person.initials}</p><h2>${person.name}</h2><p>${person.description}</p></article><p class="card-caption center">Open the envelope</p></a>`).join("")}</div><form class="write-form" id="guest-form"><label>Shared Christmas Guestbook</label><textarea id="guest-note" maxlength="400" required placeholder="Write a Christmas message"></textarea><button class="btn" type="submit">Leave a message</button></form>${saved.map((note) => `<p class="note">${note}</p>`).join("")}</section>`;
-      document.getElementById("guest-form").addEventListener("submit", (event) => {
-        event.preventDefault();
-        const note = document.getElementById("guest-note").value.trim();
-        if (!note) return;
-        localStorage.setItem("naughty.guestbook", JSON.stringify([note, ...saved]));
-        guestbook();
+    function list() {
+      app.innerHTML = `<section class="gifts">${gifts.map((item) => `<button class="gift" type="button" data-id="${item.id}" style="background:${item.color}">${seal()}<h2>${item.name}</h2></button>`).join("")}</section>`;
+      app.querySelectorAll(".gift").forEach((button) => {
+        button.addEventListener("click", () => openGift(button.dataset.id));
       });
     }
 
-    function letter(id) {
-      const person = recipient(id);
-      if (!person) { invitation(); return; }
-      app.innerHTML = `<section class="page center"><p class="eyebrow">The Correspondence</p><h1>For ${person.name}</h1><button class="closed-envelope" id="open" style="background:${person.color}">${seal()}<strong>Your letter awaits</strong></button></section>`;
-      document.getElementById("open").addEventListener("click", () => {
-        app.innerHTML = `<section class="page"><article class="letter">${seal()}<p class="eyebrow">Private correspondence · 2026</p><h1>${person.name}</h1><p><em>${person.greeting}</em></p>${person.letter.split("\n\n").map((para) => `<p>${para}</p>`).join("")}<p>${person.wish}</p><p class="sign">${signOff}</p></article><p class="center"><a class="btn" href="#/gift/${person.id}">There is something else for you…</a></p></section>`;
-      });
+    function openGift(id) {
+      const item = gifts.find((gift) => gift.id === id);
+      if (!item) { list(); return; }
+      app.innerHTML = `<section class="open">${seal()}<h2>For ${item.name}</h2><p>${item.gift}</p><p>${item.note}</p><button class="back" type="button" id="back">Back</button></section>`;
+      document.getElementById("back").addEventListener("click", list);
     }
 
-    function gift(id) {
-      const person = recipient(id);
-      if (!person) { invitation(); return; }
-      app.innerHTML = `<section class="page center"><p class="eyebrow">The Presents</p><h1>A gift for ${person.name}</h1><div class="gift-reveal"><p>${person.gift}</p></div><p><a href="#/letter/${person.id}">Return to the letter</a></p></section>`;
-    }
-
-    function route() {
-      const parts = (location.hash || "#/").replace(/^#\/?/, "").split("/").filter(Boolean);
-      document.querySelectorAll(".nav a").forEach((link) => {
-        link.classList.toggle("active", link.getAttribute("href") === (parts[0] === "guestbook" ? "#/guestbook" : "#/") && parts[0] !== "letter" && parts[0] !== "gift");
-      });
-      if (parts[0] === "guestbook") guestbook();
-      else if (parts[0] === "letter") letter(parts[1]);
-      else if (parts[0] === "gift") gift(parts[1]);
-      else invitation();
-    }
-
-    window.addEventListener("hashchange", route);
-    route();
+    list();
     startMusic();
   </script>
 </body>
