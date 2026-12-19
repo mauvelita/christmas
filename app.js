@@ -15,7 +15,7 @@
 
   <header class="site-header no-print">
     <a href="#/" class="brand" data-link>
-      <span class="brand-title">Les Petites Attentions</span>
+      <span class="brand-title">Mireille's Naughty List</span>
       <span class="brand-sub">Christmas Correspondence · 2026</span>
     </a>
     <nav aria-label="Primary">
@@ -28,9 +28,9 @@
   <main id="app"></main>
 
   <footer class="site-footer no-print">
-    <p class="footer-title">Les Petites Attentions</p>
-    <p>A little something, chosen with affection.</p>
-    <p class="signature">Avec affection, Mireille.</p>
+    <p class="footer-title">Mireille's Naughty List</p>
+    <p>Daddy's home, darlings. And he's come bearing gifts.</p>
+    <p class="signature">Your Naughty Girl, Mireille.</p>
   </footer>
 
   <script src="data.js"></script>
