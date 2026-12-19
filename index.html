@@ -649,7 +649,7 @@
     }
 
     function renderInvitation() {
-      app.innerHTML = `<section class="page center"><p class="eyebrow">A private Christmas invitation</p><h1 class="hero-title">Mireille's Naughty List</h1><p class="hero-sub">The Christmas Correspondence, 2026</p><div class="rule"></div><p class="lede">Well, well, well. I've been keeping an eye on you, darlings. The list is ready, the presents are wrapped, and I do hope you've been good enough to deserve them. Come along now, Santa has a few surprises waiting.</p><p class="santa-line">Daddy's home, darlings. And he's come bearing gifts.</p><a class="btn" href="#/guestbook">Open your Christmas post</a><p class="eyebrow countdown-label">Until Christmas morning</p><div class="countdown" id="countdown">${countdownHtml()}</div></section>`;
+      app.innerHTML = `<section class="page center"><p class="eyebrow">A private Christmas invitation</p><h1 class="hero-title">Mireille's Naughty List</h1><p class="hero-sub">The Christmas Correspondence, 2026</p><div class="rule"></div><p class="lede">Ho, ho, ho! I hear you've been a little naughty this year, my darlings. Daddy's sleigh is loaded, so come on, pile in and collect your Christmas treats!</p><p class="santa-line">Daddy's home, darlings. And he's come bearing gifts.</p><a class="btn" href="#/guestbook">Open your Christmas post</a><p class="eyebrow countdown-label">Until Christmas morning</p><div class="countdown" id="countdown">${countdownHtml()}</div></section>`;
       clearInterval(countdownTimer);
       countdownTimer = setInterval(() => {
         const box = document.getElementById("countdown");
