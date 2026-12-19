@@ -114,7 +114,22 @@
     <button class="music" id="music" type="button">Music off</button>
   </header>
 
-  <main id="app"></main>
+  <main id="app">
+    <section class="gifts" id="list">
+      <button class="gift" type="button" data-id="camille" style="background:#6E2432">
+        <img class="seal" src="stamp2.png" alt="" />
+        <h2>Camille</h2>
+      </button>
+      <button class="gift" type="button" data-id="julien" style="background:#2F4A3D">
+        <img class="seal" src="stamp2.png" alt="" />
+        <h2>Julien</h2>
+      </button>
+      <button class="gift" type="button" data-id="eleonore" style="background:#C4A09C">
+        <img class="seal" src="stamp2.png" alt="" />
+        <h2>Éléonore</h2>
+      </button>
+    </section>
+  </main>
 
   <footer>
     <p>Daddy's home, darlings. And he's come bearing gifts.</p>
@@ -122,39 +137,29 @@
   </footer>
 
   <script>
-    const gifts = [
-      {
-        id: "camille",
+    const gifts = {
+      camille: {
         name: "Camille",
-        color: "#6E2432",
         gift: "A leather-bound journal and fountain pen",
         note: "For the sentences you keep."
       },
-      {
-        id: "julien",
+      julien: {
         name: "Julien",
-        color: "#2F4A3D",
         gift: "A vintage-inspired cocktail set",
         note: "For the evenings you host without announcing them."
       },
-      {
-        id: "eleonore",
+      eleonore: {
         name: "Éléonore",
-        color: "#C4A09C",
         gift: "A silk scarf in winter botanicals",
         note: "Wear it when the city feels too loud."
       }
-    ];
+    };
 
-    const stamp = "copy_657D9702-2CFD-4FCD-8717-259A87530515.png";
     const app = document.getElementById("app");
+    const list = document.getElementById("list");
     const song = document.getElementById("song");
     const music = document.getElementById("music");
     const prompt = document.getElementById("prompt");
-
-    function seal() {
-      return `<img class="seal" src="${stamp2}" alt="">`;
-    }
 
     function setMusic(on) {
       music.textContent = on ? "Music on" : "Music off";
@@ -180,21 +185,22 @@
     song.addEventListener("play", () => setMusic(true));
     song.addEventListener("pause", () => setMusic(false));
 
-    function list() {
-      app.innerHTML = `<section class="gifts">${gifts.map((item) => `<button class="gift" type="button" data-id="${item.id}" style="background:${item.color}">${seal()}<h2>${item.name}</h2></button>`).join("")}</section>`;
-      app.querySelectorAll(".gift").forEach((button) => {
-        button.addEventListener("click", () => openGift(button.dataset.id));
-      });
+    function showList() {
+      app.innerHTML = "";
+      app.appendChild(list);
     }
 
     function openGift(id) {
-      const item = gifts.find((gift) => gift.id === id);
-      if (!item) { list(); return; }
-      app.innerHTML = `<section class="open">${seal()}<h2>For ${item.name}</h2><p>${item.gift}</p><p>${item.note}</p><button class="back" type="button" id="back">Back</button></section>`;
-      document.getElementById("back").addEventListener("click", list);
+      const item = gifts[id];
+      if (!item) return;
+      app.innerHTML = `<section class="open"><img class="seal" src="stamp2.png" alt=""><h2>For ${item.name}</h2><p>${item.gift}</p><p>${item.note}</p><button class="back" type="button" id="back">Back</button></section>`;
+      document.getElementById("back").addEventListener("click", showList);
     }
 
-    list();
+    document.querySelectorAll(".gift").forEach((button) => {
+      button.addEventListener("click", () => openGift(button.dataset.id));
+    });
+
     startMusic();
   </script>
 </body>
