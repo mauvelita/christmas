@@ -84,18 +84,24 @@
     .site-footer {
       border-top: 1px solid rgba(180,154,101,.25);
       text-align: center;
-      padding: 2.5rem 1.5rem;
+      padding: 1.75rem 1.5rem 1.9rem;
       color: rgba(40,35,31,.6);
     }
+    .site-footer p { margin: .4rem 0 0; }
     .footer-title {
       font-family: var(--display);
       letter-spacing: .28em;
       text-transform: uppercase;
       color: rgba(100,30,43,.8);
       font-size: .85rem;
+      margin: 0;
     }
-    .signature { font-family: var(--script); font-size: 1.5rem; color: var(--burgundy); margin: .75rem 0 0; }
+    .site-footer .footer-line { max-width: 28rem; margin-left: auto; margin-right: auto; }
+    .signature { font-family: var(--script); font-size: 1.5rem; color: var(--burgundy); margin: .55rem 0 0; }
     .page { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; padding: 3rem 0 4rem; }
+    .countdown-label { margin-top: 2.5rem; }
+    .gift-stage { margin-top: 2.5rem; }
+    .return-link { margin-top: 2rem; }
     .center { text-align: center; }
     .eyebrow { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin: 0; }
     h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; }
@@ -263,6 +269,7 @@
       background: rgba(234,225,210,.94);
     }
     .gift-reveal h3 { color: var(--burgundy); font-size: 2rem; margin: .5rem 0; }
+    .guestbook-form { max-width: 40rem; margin: 3rem auto 0; }
     .write-form {
       margin-top: 1.5rem;
       padding: 1.5rem;
@@ -290,10 +297,63 @@
     @keyframes fall { to { transform: translateY(110vh) translateX(12px); } }
     @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
     @media (max-width: 640px) {
-      .site-header { padding: 1rem; }
-      .letter { padding: 2.1rem 1.15rem 5.2rem; }
-      .letter .sign { padding-left: 4.2rem; }
-      :root { --seal-size: 64px; --seal-envelope-size: 54px; --seal-open-size: 70px; }
+      .site-header {
+        padding: .85rem 1rem .8rem;
+        gap: .7rem;
+        justify-content: center;
+      }
+      .brand { width: 100%; text-align: center; justify-items: center; }
+      .brand-title { font-size: 1.05rem; letter-spacing: .14em; }
+      .brand-sub { letter-spacing: .14em; font-size: .64rem; }
+      .site-header nav {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .35rem;
+      }
+      .site-header nav a, .music-toggle {
+        text-align: center;
+        padding: .5rem .3rem;
+        letter-spacing: .1em;
+        font-size: .66rem;
+      }
+      #app { min-height: 0; }
+      .page { width: min(1100px, calc(100% - 1.4rem)); padding: 1.25rem 0 1.6rem; }
+      .hero-title { margin: .55rem 0 .3rem; font-size: clamp(2.15rem, 10.5vw, 3rem); }
+      .hero-sub { font-size: 1.05rem; }
+      .lede { margin-top: .9rem; font-size: .98rem; line-height: 1.55; }
+      .rule { margin: 1.05rem auto; }
+      .btn { margin-top: 1.2rem; padding: .9rem 1.2rem; }
+      .countdown-label { margin-top: 1.35rem; }
+      .countdown { gap: .45rem; margin-top: .85rem; }
+      .countdown div { padding: .7rem .25rem; }
+      .countdown strong { font-size: 1.4rem; }
+      .grid-3 { gap: 1.1rem; margin-top: 1.25rem; }
+      .envelope { min-height: 214px; padding: 1.1rem 1.1rem 1.2rem; }
+      .envelope-initial { font-size: 1.9rem; }
+      .envelope h2 { margin: 3.35rem 0 .3rem; font-size: 1.7rem; }
+      .envelope .seal { top: 36%; }
+      .card-caption { margin-top: .55rem; }
+      .closed-envelope { min-height: 250px; padding: 7.6rem 1.15rem 2rem; }
+      .closed-envelope .seal { top: 34%; }
+      .letter { padding: 1.7rem 1.05rem 4.8rem; }
+      .letter h1 { font-size: 1.85rem; }
+      .letter .greeting { font-size: 1.25rem; margin-top: 1rem; }
+      .letter .body p { font-size: 1rem; line-height: 1.7; }
+      .letter .sign { padding-left: 0; text-align: center; margin: 1.5rem 0 1.1rem; }
+      .letter .sign-kicker { letter-spacing: .12em; }
+      .gift-stage { margin-top: 1.35rem; }
+      .gift-box { width: 11.5rem; }
+      .gift-reveal { padding: 1.25rem 1.05rem; }
+      .gift-reveal h3 { font-size: 1.55rem; }
+      .return-link { margin-top: 1.15rem; }
+      .guestbook-form { margin-top: 1.5rem; }
+      .write-form { margin-top: 1.25rem; padding: 1.1rem; }
+      .site-footer { padding: 1.15rem 1rem 1.3rem; }
+      .footer-title { letter-spacing: .16em; font-size: .74rem; }
+      .footer-line { font-size: .92rem; }
+      .signature { font-size: 1.35rem; margin-top: .4rem; }
+      :root { --seal-size: 58px; --seal-envelope-size: 52px; --seal-open-size: 66px; }
     }
   </style>
 </head>
@@ -317,7 +377,7 @@
 
   <footer class="site-footer">
     <p class="footer-title">Mireille's Naughty List</p>
-    <p>Daddy's home, darlings. And he's come bearing gifts.</p>
+    <p class="footer-line">Daddy's home. And he's come bearing gifts.</p>
     <p class="signature">Your Naughty Girl, Mireille.</p>
   </footer>
 
@@ -382,7 +442,7 @@
       }
     ];
 
-    const signOff = `<span class="sign-kicker">Mireille's Naughty List</span>Daddy's home, darlings. And he's come bearing gifts.<span class="signature">Your Naughty Girl, Mireille.</span>`;
+    const signOff = `<span class="sign-kicker">Mireille's Naughty List</span>Daddy's home. And he's come bearing gifts.<span class="signature">Your Naughty Girl, Mireille.</span>`;
     const app = document.getElementById("app");
     const snow = document.getElementById("snow");
     const song = document.getElementById("song");
@@ -460,7 +520,7 @@
     }
 
     function renderInvitation() {
-      app.innerHTML = `<section class="page center"><p class="eyebrow">A private Christmas invitation</p><h1 class="hero-title">Mireille's Naughty List</h1><p class="hero-sub">The Christmas Correspondence, 2026</p><div class="rule"></div><p class="lede">You are invited into a quiet salon of envelopes, letters, and gifts chosen with care. This is a correspondence prepared by Mireille for the people he holds dear.</p><a class="btn" href="#/guestbook">Enter the Christmas Salon</a><p class="eyebrow" style="margin-top:2.5rem">Until Christmas morning</p><div class="countdown" id="countdown">${countdownHtml()}</div></section>`;
+      app.innerHTML = `<section class="page center"><p class="eyebrow">A private Christmas invitation</p><h1 class="hero-title">Mireille's Naughty List</h1><p class="hero-sub">The Christmas Correspondence, 2026</p><div class="rule"></div><p class="lede">You are invited into a quiet salon of envelopes, letters, and gifts chosen with care. This is a correspondence prepared by Mireille for the people he holds dear.</p><a class="btn" href="#/guestbook">Enter the Christmas Salon</a><p class="eyebrow countdown-label">Until Christmas morning</p><div class="countdown" id="countdown">${countdownHtml()}</div></section>`;
       clearInterval(countdownTimer);
       countdownTimer = setInterval(() => {
         const box = document.getElementById("countdown");
@@ -470,7 +530,7 @@
 
     function renderGuestbook() {
       const entries = JSON.parse(localStorage.getItem("naughty.guestbook") || "[]");
-      app.innerHTML = `<section class="page"><div class="center"><p class="eyebrow">The Guestbook</p><h1 class="hero-title" style="font-size:clamp(2.4rem,7vw,3.6rem)">Recipient Directory</h1><p class="lede">Each envelope holds a private Christmas correspondence. Gifts stay sealed until after the letter.</p><div class="rule"></div></div><div class="grid-3">${recipients.map((person) => `<a class="envelope-card" href="#/letter/${person.id}"><article class="envelope" style="background:${person.envelope}">${seal()}<div class="envelope-top"><span class="envelope-initial">${person.initials}</span><span class="envelope-status">ready</span></div><h2>${person.name}</h2><p>${person.description}</p></article><p class="card-caption">Open the envelope</p></a>`).join("")}</div><form class="write-form" id="guestbook-form" style="max-width:40rem;margin:3rem auto 0"><label for="gb-message">Shared Christmas Guestbook</label><textarea id="gb-message" maxlength="400" required placeholder="Write a Christmas message for everyone…"></textarea><div class="row"><button class="btn" type="submit" style="margin-top:0">Leave a message</button></div><p class="ok" id="gb-ok" hidden>Sealed and saved — thank you for writing.</p></form><ul class="guestbook-list" style="max-width:40rem;margin:1.5rem auto 0">${entries.length ? entries.map((note) => `<li>${escapeHtml(note)}</li>`).join("") : `<li class="center muted">The shared guestbook is still quiet.</li>`}</ul></section>`;
+      app.innerHTML = `<section class="page"><div class="center"><p class="eyebrow">The Guestbook</p><h1 class="hero-title" style="font-size:clamp(2.4rem,7vw,3.6rem)">Recipient Directory</h1><p class="lede">Each envelope holds a private Christmas correspondence. Gifts stay sealed until after the letter.</p><div class="rule"></div></div><div class="grid-3">${recipients.map((person) => `<a class="envelope-card" href="#/letter/${person.id}"><article class="envelope" style="background:${person.envelope}">${seal()}<div class="envelope-top"><span class="envelope-initial">${person.initials}</span><span class="envelope-status">ready</span></div><h2>${person.name}</h2><p>${person.description}</p></article><p class="card-caption">Open the envelope</p></a>`).join("")}</div><form class="write-form guestbook-form" id="guestbook-form"><label for="gb-message">Shared Christmas Guestbook</label><textarea id="gb-message" maxlength="400" required placeholder="Write a Christmas message for everyone…"></textarea><div class="row"><button class="btn" type="submit" style="margin-top:0">Leave a message</button></div><p class="ok" id="gb-ok" hidden>Sealed and saved — thank you for writing.</p></form><ul class="guestbook-list" style="max-width:40rem;margin:1.5rem auto 0">${entries.length ? entries.map((note) => `<li>${escapeHtml(note)}</li>`).join("") : `<li class="center muted">The shared guestbook is still quiet.</li>`}</ul></section>`;
       document.getElementById("guestbook-form").addEventListener("submit", (event) => {
         event.preventDefault();
         const note = document.getElementById("gb-message").value.trim();
@@ -492,7 +552,7 @@
     function renderGift(id) {
       const person = getRecipient(id);
       if (!person) { renderInvitation(); return; }
-      app.innerHTML = `<section class="page center"><p class="eyebrow">The Presents</p><h1 class="hero-title" style="font-size:clamp(2.2rem,6vw,3.2rem)">A gift for ${person.name}</h1><p class="lede">Chosen quietly, wrapped carefully, revealed only here.</p><div style="margin-top:2.5rem" id="gift-stage"><button class="gift-box" id="open-gift" aria-label="Open the gift"></button><p class="card-caption">Untie the ribbon</p></div><p style="margin-top:2rem"><a class="muted" href="#/letter/${person.id}">Return to the letter</a></p></section>`;
+      app.innerHTML = `<section class="page center"><p class="eyebrow">The Presents</p><h1 class="hero-title" style="font-size:clamp(2.2rem,6vw,3.2rem)">A gift for ${person.name}</h1><p class="lede">Chosen quietly, wrapped carefully, revealed only here.</p><div class="gift-stage" id="gift-stage"><button class="gift-box" id="open-gift" aria-label="Open the gift"></button><p class="card-caption">Untie the ribbon</p></div><p class="return-link"><a class="muted" href="#/letter/${person.id}">Return to the letter</a></p></section>`;
       document.getElementById("open-gift").addEventListener("click", () => {
         document.getElementById("gift-stage").innerHTML = `<div class="gift-reveal"><p class="eyebrow">For you</p><h3>${person.gift.name}</h3><p>${person.gift.description}</p><p class="muted">${person.gift.why}</p><p class="signature">${person.gift.final}</p></div>`;
       });
