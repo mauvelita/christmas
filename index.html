@@ -215,20 +215,30 @@
       overflow: auto;
       overflow-x: hidden;
       background: #f6f0e6;
+      padding: 2.35rem .7rem 1.6rem;
     }
     .letter-bow {
       position: absolute;
       z-index: 4;
-      top: .15rem;
+      top: -2.15rem;
       left: 50%;
-      width: 8.6rem;
+      width: 10.4rem;
       height: auto;
       transform: translateX(-50%);
       pointer-events: none;
+      filter: drop-shadow(0 8px 10px rgba(40, 20, 18, .16));
+    }
+    .letter-outside {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .85rem;
+      max-width: 36rem;
+      margin: 1.25rem auto 0;
+      padding: 0 .4rem .4rem;
     }
     .letter-back {
       display: inline-block;
-      margin-top: 1.4rem;
       font-family: var(--sans);
       font-size: .68rem;
       letter-spacing: .16em;
@@ -257,32 +267,20 @@
     .letter-reading .letter {
       width: auto;
       max-width: none;
-      min-height: 100vh;
+      min-height: calc(100vh - 4rem);
       margin: 0;
-      padding: 6.4rem max(1.45rem, calc((100% - 36rem) / 2)) 3.4rem;
-      border: 0;
+      padding: 5.7rem max(1.5rem, calc((100% - 36rem) / 2)) 3.6rem;
+      border: 1.5px solid #1e4636;
       box-shadow: none;
       background-color: #f6f0e6;
       animation: letter-expand .55s ease;
     }
-    .letter-reading .letter::after {
-      content: "";
-      position: fixed;
-      inset: .85rem;
-      border: 1.5px solid #1e4636;
-      pointer-events: none;
-      z-index: 3;
-    }
-    .letter-reading .letter .seal { right: 1.35rem; bottom: 1.15rem; }
-    .letter-reading .actions { margin-top: 1.6rem; }
+    .letter-reading .letter .seal { right: 1.15rem; bottom: 1.05rem; }
     @keyframes letter-expand {
       from { opacity: .35; transform: scale(.94); }
       to { opacity: 1; transform: none; }
     }
-    .letter-meta { font-family: var(--sans); font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; }
-    .letter h1 { margin: .55rem 0 0; font-size: clamp(1.9rem, 4.6vw, 2.5rem); }
-    .letter .rule { margin: 1.15rem 0 0; max-width: none; }
-    .letter .greeting { font-family: var(--display); font-style: italic; font-size: 1.28rem; margin: 1.15rem 0 0; line-height: 1.4; }
+    .letter .greeting { font-family: var(--display); font-style: italic; font-size: 1.28rem; margin: 0; line-height: 1.4; }
     .letter .body p { font-family: var(--display); font-size: 1.05rem; line-height: 1.62; margin: .85rem 0 0; }
     .wish-box {
       margin-top: 1.35rem;
@@ -333,7 +331,7 @@
       width: var(--seal-size);
       filter: none;
     }
-    .actions { display: flex; justify-content: center; margin-top: 1.35rem; }
+    .actions { display: flex; justify-content: center; }
     .surprise-note {
       display: inline-block;
       max-width: 22rem;
@@ -465,10 +463,11 @@
       .closed-envelope .seal { top: 36%; }
       .closed-envelope .env-copy strong { margin-top: .35rem; }
       .letter { padding: 1.55rem 1.1rem 4.3rem; }
-      .letter-reading .letter { padding: 5.8rem 1.35rem 4.6rem; }
-      .letter-reading .letter::after { inset: .7rem; }
-      .letter-bow { width: 7.2rem; }
+      .letter-stage { padding: 1.85rem .55rem 1.35rem; }
+      .letter-reading .letter { min-height: calc(100vh - 3.3rem); padding: 5.45rem 1.25rem 3.5rem; }
+      .letter-bow { top: -1.7rem; width: 8.7rem; }
       .letter-reading .letter .seal { right: 1.05rem; bottom: 1.05rem; }
+      .letter-outside { margin-top: 1.05rem; }
       .letter .greeting { font-size: 1.18rem; }
       .letter .body p { font-size: .98rem; line-height: 1.58; }
       .wish-box p { font-size: 1.1rem; }
@@ -578,7 +577,7 @@
     const escapeHtml = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
     const getRecipient = (id) => recipients.find((person) => person.id === id);
     const seal = () => `<img class="seal" src="stamp2.png" alt="">`;
-    const letterBow = () => `<svg class="letter-bow" viewBox="0 0 180 110" aria-hidden="true"><path d="M86 40C62 8 18 10 16 38c-2 24 28 34 52 16 8-6 14-12 18-18Z" fill="#8d2b3a"/><path d="M94 40c24-32 68-30 70-2 2 24-28 34-52 16-8-6-14-12-18-18Z" fill="#8d2b3a"/><path d="M84 38C66 16 34 16 32 36c-2 16 20 24 38 12 6-4 11-8 14-12Z" fill="#a33a4a"/><path d="M96 38c18-22 50-22 52-2 2 16-20 24-38 12-6-4-11-8-14-12Z" fill="#a33a4a"/><path d="M78 46c-8 18-18 36-30 52 10-4 18-2 24 6 4-16 10-32 16-46Z" fill="#7a2433"/><path d="M102 46c8 18 18 36 30 52-10-4-18-2-24 6-4-16-10-32-16-46Z" fill="#7a2433"/><path d="M80 48c-6 16-14 32-24 46" fill="none" stroke="#b24a58" stroke-width="2.2" stroke-linecap="round"/><path d="M100 48c6 16 14 32 24 46" fill="none" stroke="#b24a58" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="90" cy="42" rx="11" ry="8.5" fill="#641e2b"/><ellipse cx="90" cy="41" rx="6" ry="4.5" fill="#8d2b3a"/></svg>`;
+    const letterBow = () => `<img class="letter-bow" src="ribbon.png" alt="">`;
     function setLetterReading(on) {
       document.body.classList.toggle("letter-reading", on);
     }
@@ -678,7 +677,7 @@
       document.getElementById("open-envelope").addEventListener("click", () => {
         setLetterReading(true);
         window.scrollTo(0, 0);
-        app.innerHTML = `<section class="letter-stage"><article class="letter" style="color:${person.ink}">${letterBow()}${seal()}<p class="letter-meta">Private correspondence · 2026</p><h1>${person.name}</h1><div class="rule"></div><p class="greeting">${person.greeting}</p><div class="body">${person.letter.split("\n\n").map((para) => `<p>${para}</p>`).join("")}</div><div class="wish-box"><div class="label">A Christmas wish</div><p>${person.wish}</p></div><div class="memories"><div class="label">Remembered fondly</div><ul>${person.memories.map((item) => `<li>${item}</li>`).join("")}</ul></div><p class="sign">${signOff}</p><div class="actions"><a class="surprise-note" href="#/gift/${person.id}"><span class="surprise-kicker">Enclosed with this letter</span><span>One last little surprise for you...</span></a></div><a class="letter-back" href="#/guestbook">Back to the envelopes</a></article></section>`;
+        app.innerHTML = `<section class="letter-stage"><article class="letter" style="color:${person.ink}">${letterBow()}${seal()}<p class="greeting">${person.greeting}</p><div class="body">${person.letter.split("\n\n").map((para) => `<p>${para}</p>`).join("")}</div><div class="wish-box"><div class="label">A Christmas wish</div><p>${person.wish}</p></div><div class="memories"><div class="label">Remembered fondly</div><ul>${person.memories.map((item) => `<li>${item}</li>`).join("")}</ul></div><p class="sign">${signOff}</p></article><div class="letter-outside"><a class="surprise-note" href="#/gift/${person.id}"><span class="surprise-kicker">Enclosed with this letter</span><span>One last little surprise for you...</span></a><a class="letter-back" href="#/guestbook">Back to the envelopes</a></div></section>`;
       });
     }
 
