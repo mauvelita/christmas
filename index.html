@@ -136,13 +136,6 @@
     .envelope-top, .envelope h2, .envelope p, .closed-envelope .env-copy { position: relative; z-index: 2; }
     .envelope-top { display: flex; justify-content: space-between; align-items: flex-start; }
     .envelope-initial { font-family: var(--display); font-size: 2.4rem; }
-    .envelope-status {
-      border: 1px solid rgba(245,240,230,.4);
-      padding: .25rem .45rem;
-      font-size: .62rem;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
     .envelope h2 { margin: 4.6rem 0 .5rem; font-size: 2rem; }
     .envelope p { margin: 0; font-size: .92rem; color: rgba(245,240,230,.86); }
     .card-caption {
@@ -658,7 +651,7 @@
 
     function renderGuestbook() {
       const entries = JSON.parse(localStorage.getItem("naughty.guestbook") || "[]");
-      app.innerHTML = `<section class="page"><div class="center"><p class="eyebrow">The Guestbook</p><h1 class="hero-title" style="font-size:clamp(2.4rem,7vw,3.6rem)">Recipient Directory</h1><p class="lede">Each envelope holds a private Christmas correspondence. Gifts stay sealed until after the letter.</p><div class="rule"></div></div><div class="grid-3">${recipients.map((person) => `<a class="envelope-card" href="#/letter/${person.id}"><article class="envelope" style="background:${person.envelope}">${seal()}<div class="envelope-top"><span class="envelope-initial">${person.initials}</span><span class="envelope-status">ready</span></div><h2>${person.name}</h2><p>${person.description}</p></article></a>`).join("")}</div><form class="write-form guestbook-form" id="guestbook-form"><label for="gb-message">Shared Christmas Guestbook</label><textarea id="gb-message" maxlength="400" required placeholder="Write a Christmas message for everyone…"></textarea><div class="row"><button class="btn" type="submit" style="margin-top:0">Leave a message</button></div><p class="ok" id="gb-ok" hidden>Sealed and saved — thank you for writing.</p></form>${entries.length ? `<ul class="guestbook-list" style="max-width:40rem;margin:1.5rem auto 0">${entries.map((note) => `<li>${escapeHtml(note)}</li>`).join("")}</ul>` : ""}</section>`;
+      app.innerHTML = `<section class="page"><div class="center"><p class="eyebrow">The Guestbook</p><h1 class="hero-title" style="font-size:clamp(2.4rem,7vw,3.6rem)">Recipient Directory</h1><p class="lede">Each envelope holds a private Christmas correspondence. Gifts stay sealed until after the letter.</p><div class="rule"></div></div><div class="grid-3">${recipients.map((person) => `<a class="envelope-card" href="#/letter/${person.id}"><article class="envelope" style="background:${person.envelope}">${seal()}<div class="envelope-top"><span class="envelope-initial">${person.initials}</span></div><h2>${person.name}</h2><p>${person.description}</p></article></a>`).join("")}</div><form class="write-form guestbook-form" id="guestbook-form"><label for="gb-message">Shared Christmas Guestbook</label><textarea id="gb-message" maxlength="400" required placeholder="Write a Christmas message for everyone…"></textarea><div class="row"><button class="btn" type="submit" style="margin-top:0">Leave a message</button></div><p class="ok" id="gb-ok" hidden>Sealed and saved — thank you for writing.</p></form>${entries.length ? `<ul class="guestbook-list" style="max-width:40rem;margin:1.5rem auto 0">${entries.map((note) => `<li>${escapeHtml(note)}</li>`).join("")}</ul>` : ""}</section>`;
       document.getElementById("guestbook-form").addEventListener("submit", (event) => {
         event.preventDefault();
         const note = document.getElementById("gb-message").value.trim();
